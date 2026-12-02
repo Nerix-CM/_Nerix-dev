@@ -8,26 +8,140 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" id="brand" href="" data-i18n-label="brand">
-    <span class="logo-head"><i></i><i></i></span>
-    <span class="sep"></span>
-    <span class="nick">_Nerix</span>
-  </a>
-  <nav class="nav"></nav><!-- сюда позже добавим страницы -->
-  <div class="lang" role="group" data-i18n-label="langLabel">
-    <button type="button" data-lang="ru"><img src="assets/flags/ru.svg" alt=""><span>RU</span></button>
-    <button type="button" data-lang="en"><img src="assets/flags/en.svg" alt=""><span>EN</span></button>
+<header class="topbar" id="topbar">
+  <a class="brand" href="" data-i18n-label="brand"><span class="logo-head"><i></i><i></i></span><span class="sep"></span><span class="nick">_Nerix</span></a>
+  <div class="pill">
+    <a class="pill-head" href="" data-i18n-label="brand"><span class="logo-head"><i></i><i></i></span></a>
+    <nav class="nav" data-i18n-label="navLabel">
+      <a href="#home" data-sec="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span data-i18n="nav_home"></span></a>
+      <a href="#works" data-sec="works"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="nav_works"></span></a>
+      <a href="#news" data-sec="news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg><span data-i18n="nav_news"></span></a>
+      <a href="#contacts" data-sec="contacts"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span data-i18n="nav_contacts"></span></a>
+    </nav>
+    <span class="pill-sep"></span>
+    <div class="lang" role="group" data-i18n-label="langLabel">
+      <button type="button" data-lang="ru"><img src="assets/flags/ru.svg" alt=""><span>RU</span></button>
+      <button type="button" data-lang="en"><img src="assets/flags/en.svg" alt=""><span>EN</span></button>
+    </div>
   </div>
 </header>
+<nav class="dots-nav" data-i18n-label="navLabel"><a href="#home" data-sec="home"></a><a href="#works" data-sec="works"></a><a href="#news" data-sec="news"></a><a href="#contacts" data-sec="contacts"></a></nav>
 
-<main class="stage">
+<main>
+<section class="stage" id="home">
   <div class="head3d" id="head3d" aria-hidden="true"><div class="cube" id="cube"></div></div>
-  <p class="hint" data-i18n="hint"></p>
+  <div class="wins" aria-hidden="true">
+    <div class="win win-a"><div class="win-bar"><b>PowerShell</b><span class="dots"><i></i><i></i><i></i></span></div>
+<div class="code"><pre><span class="p">PS C:\Users\Nerix&gt;</span> git status
+On branch main
+nothing to commit, working tree clean
+<span class="p">PS C:\Users\Nerix&gt;</span> mvn clean package
+[INFO] Scanning for projects...
+[INFO] Building my-plugin 1.0
+[INFO] <span class="s">BUILD SUCCESS</span>
+<span class="p">PS C:\Users\Nerix&gt;</span> _</pre></div></div>
+
+    <div class="win win-b"><div class="win-bar"><b>load.mcfunction</b><span class="dots"><i></i><i></i><i></i></span></div>
+<div class="code"><pre class="ln">1
+2
+3
+4
+5
+6
+7
+8</pre><pre><span class="c"># nerix:welcome</span>
+<span class="k">tellraw</span> @a {<span class="s">"text"</span>:<span class="s">"Welcome!"</span>,<span class="s">"color"</span>:<span class="s">"gold"</span>}
+<span class="k">playsound</span> entity.player.levelup master @a
+
+<span class="k">execute</span> as @a at @s run <span class="k">particle</span> heart ~ ~2 ~
+<span class="k">scoreboard</span> players add @a nerix.time 1
+
+<span class="k">function</span> <span class="t">nerix:tick</span></pre></div></div>
+
+    <div class="win win-c"><div class="win-bar"><b>terrain.fsh</b><span class="dots"><i></i><i></i><i></i></span></div>
+<div class="code"><pre class="ln">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12</pre><pre><span class="c">#version 330</span>
+
+<span class="k">uniform</span> <span class="t">sampler2D</span> Sampler0;
+<span class="k">in</span> <span class="t">vec2</span> texCoord0;
+<span class="k">out</span> <span class="t">vec4</span> fragColor;
+
+<span class="t">void</span> <span class="f">main</span>() {
+  <span class="t">vec4</span> c = <span class="f">texture</span>(Sampler0, texCoord0);
+  <span class="t">float</span> l = <span class="f">dot</span>(c.rgb, <span class="t">vec3</span>(<span class="n">0.3</span>, <span class="n">0.6</span>, <span class="n">0.1</span>));
+  c.rgb = <span class="f">mix</span>(<span class="t">vec3</span>(l), c.rgb, <span class="n">1.2</span>);
+  fragColor = <span class="t">vec4</span>(c.rgb, <span class="n">1.0</span>);
+}</pre></div></div>
+
+    <div class="win win-d"><div class="win-bar"><b>JoinListener.java</b><span class="dots"><i></i><i></i><i></i></span></div>
+<div class="code"><pre class="ln">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre><pre><span class="k">public class</span> <span class="t">JoinListener</span> <span class="k">implements</span> <span class="t">Listener</span> {
+
+  <span class="t">@EventHandler</span>
+  <span class="k">public void</span> <span class="f">onJoin</span>(<span class="t">PlayerJoinEvent</span> e) {
+    <span class="t">Player</span> p = e.<span class="f">getPlayer</span>();
+    p.<span class="f">sendMessage</span>(<span class="t">Component</span>.<span class="f">text</span>(<span class="s">"Welcome!"</span>));
+    p.<span class="f">playSound</span>(p, <span class="t">Sound</span>.ENTITY_PLAYER_LEVELUP,
+        <span class="n">1f</span>, <span class="n">1f</span>);
+  }
+}</pre></div></div>
+  </div>
+</section>
+
+<section class="sec" id="works"><div class="wrap">
+  <div class="sec-head"><h2 class="h2" data-i18n-html="works_title"></h2><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+  <div class="pager" id="pager" hidden><button type="button" id="prev" data-i18n-label="prev">&lsaquo;</button><span id="pageInfo"></span><button type="button" id="next" data-i18n-label="next">&rsaquo;</button></div>
+</div></section>
+
+<section class="sec" id="news"><div class="wrap">
+  <div class="sec-head"><h2 class="h2" data-i18n-html="news_title"></h2></div>
+  <div class="news-grid" id="newsGrid"></div>
+</div></section>
+
+<section class="sec contacts" id="contacts"><div class="wrap">
+  <div>
+    <h2 class="h2" data-i18n-html="contacts_title"></h2>
+    <p class="lead" data-i18n="contacts_text"></p>
+    <div class="btns"><a class="btn main" data-link="telegram" href="#" data-i18n="btn_tg"></a><a class="btn" data-link="discord" href="#" data-i18n="btn_dc"></a></div>
+  </div>
+  <div class="cards">
+      <a class="tilt link-card" data-link="telegram" href="#" style="--bx:5deg;--by:-12deg;--bz:-1.5deg"><span class="logo-head lg"><i></i><i></i></span><b>Telegram</b><small data-handle></small><p data-i18n="c_telegram"></p></a>
+      <a class="tilt link-card" data-link="github" href="#" style="--bx:5deg;--by:-8deg;--bz:1deg"><span class="logo-head lg"><i></i><i></i></span><b>GitHub</b><small data-handle></small><p data-i18n="c_github"></p></a>
+      <a class="tilt link-card" data-link="modrinth" href="#" style="--bx:-4deg;--by:-12deg;--bz:1deg"><span class="logo-head lg"><i></i><i></i></span><b>Modrinth</b><small data-handle></small><p data-i18n="c_modrinth"></p></a>
+      <a class="tilt link-card" data-link="discord" href="#" style="--bx:-4deg;--by:-8deg;--bz:-1deg"><span class="logo-head lg"><i></i><i></i></span><b>Discord</b><small data-handle></small><p data-i18n="c_discord"></p></a>
+  </div>
+</div></section>
 </main>
+<footer class="foot"><div class="wrap">
+  <div class="brand"><span class="logo-head"><i></i><i></i></span><span class="sep"></span><span class="nick">_Nerix</span></div>
+  <nav><a data-link="telegram" href="#">Telegram</a><a data-link="github" href="#">GitHub</a><a data-link="modrinth" href="#">Modrinth</a><a data-link="discord" href="#">Discord</a></nav>
+  <span>&copy; <span id="year"></span> _Nerix</span>
+</div></footer>
 
 <script src="js/config.js"></script>
+<script src="js/data.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/site.js"></script>
+<script src="js/bg.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
