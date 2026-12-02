@@ -48,12 +48,15 @@
   })();
 
   /* ---- клик по голове/нику в панели = перезагрузка ---- */
-  $('#brand').addEventListener('click', e => { e.preventDefault(); location.reload(); });
+  document.querySelectorAll('.topbar .brand, .pill-head').forEach(a => {
+    const logo = a.querySelector('.logo-head');
+    a.addEventListener('click', e => { e.preventDefault(); location.reload(); });
+    a.addEventListener('mouseenter', () => logo.classList.add('hop'));
+    logo.addEventListener('animationend', () => logo.classList.remove('hop'));
+  });
 
   /* ---- прыжок 2D-головы при наведении (один раз за наведение) ---- */
-  const logo = $('.logo-head');
-  $('#brand').addEventListener('mouseenter', () => logo.classList.add('hop'));
-  logo.addEventListener('animationend', () => logo.classList.remove('hop'));
+
 
   /* ---- голова смотрит за курсором + лёгкое покачивание ---- */
   const base = { x: -14, y: -24 };           // поза, пока курсора нет (градусы)
@@ -64,6 +67,8 @@
     return;
   }
   const DEPTH = 650, DEG = Math.PI / 180;   // DEPTH — «расстояние» до курсора в px: больше = спокойнее повороты
+  const wins = [...document.querySelectorAll('.win, .tilt')].map(el => ({ el, tx: 0, ty: 0, cx: 0, cy: 0 }));
+  const WIN_K = 0.14;                       // окна с кодом поворачиваются примерно в 7 раз слабее головы (макс. ±8°)
   let tx = base.x, ty = base.y, cx = tx, cy = ty, last = performance.now();
   addEventListener('pointermove', e => {
     const r = head.getBoundingClientRect();
@@ -72,13 +77,24 @@
     // голова поворачивается лицом к курсору; курсор в центре головы = смотрит прямо
     ty = clamp(Math.atan2(dx, DEPTH) / DEG, -60, 60);
     tx = clamp(Math.atan2(-dy, DEPTH) / DEG, -40, 40);
+    wins.forEach(w => {
+      const b = w.el.getBoundingClientRect();
+      w.ty = clamp(Math.atan2(e.clientX - (b.left + b.width / 2), DEPTH) / DEG * WIN_K, -8, 8);
+      w.tx = clamp(Math.atan2(-(e.clientY - (b.top + b.height / 2)), DEPTH) / DEG * WIN_K, -6, 6);
+    });
   });
-  root.addEventListener('mouseleave', () => { tx = base.x; ty = base.y; });
+  root.addEventListener('mouseleave', () => { tx = base.x; ty = base.y; wins.forEach(w => { w.tx = w.ty = 0; }); });
   requestAnimationFrame(function frame(t) {
     const k = 1 - Math.exp(-(t - last) / 1000 * 7);
     last = t;
     cx += (tx - cx) * k;
     cy += (ty - cy) * k;
+    wins.forEach(w => {
+      w.cx += (w.tx - w.cx) * k;
+      w.cy += (w.ty - w.cy) * k;
+      w.el.style.setProperty('--rx', w.cx.toFixed(2) + 'deg');
+      w.el.style.setProperty('--ry', w.cy.toFixed(2) + 'deg');
+    });
     cube.style.transform = `rotateX(${cx + Math.cos(t / 1900) * 2}deg) rotateY(${cy + Math.sin(t / 1400) * 4}deg)`;
     requestAnimationFrame(frame);
   });
